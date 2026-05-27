@@ -34,7 +34,6 @@
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
         --radius: 16px;
       }
-
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #1a1a2e;
@@ -45,13 +44,11 @@
           --pink-light: #3d2d33;
         }
       }
-
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-
       body {
         font-family:
           "PingFang SC",
@@ -68,8 +65,6 @@
           color 0.3s;
         min-height: 100vh;
       }
-
-      /* ===== 头部 ===== */
       .header {
         text-align: center;
         padding: 30px 0 10px;
@@ -78,7 +73,6 @@
         background: var(--bg);
         z-index: 10;
       }
-
       .header h1 {
         font-size: 1.7em;
         letter-spacing: 2px;
@@ -87,8 +81,12 @@
         -webkit-text-fill-color: transparent;
         background-clip: text;
       }
-
-      /* ===== 正在播放 ===== */
+      .sync-status {
+        text-align: center;
+        font-size: 0.7em;
+        opacity: 0.5;
+        margin-top: 2px;
+      }
       .now-playing {
         display: none;
         background: var(--card);
@@ -111,8 +109,6 @@
         font-weight: 600;
         margin: 3px 0;
       }
-
-      /* ===== 搜索栏 ===== */
       .search-bar {
         background: var(--card);
         border-radius: 25px;
@@ -134,8 +130,6 @@
       .search-bar input::placeholder {
         color: var(--text-secondary);
       }
-
-      /* ===== 标签 ===== */
       .category-tags {
         display: flex;
         gap: 7px;
@@ -148,7 +142,6 @@
       .category-tags::-webkit-scrollbar {
         display: none;
       }
-
       .tag {
         padding: 6px 15px;
         border-radius: 20px;
@@ -165,8 +158,6 @@
         background: var(--pink);
         color: white;
       }
-
-      /* ===== 音乐卡片 ===== */
       .music-card {
         background: var(--card);
         border-radius: var(--radius);
@@ -176,7 +167,6 @@
         cursor: pointer;
         transition: all 0.2s;
         border: 2px solid transparent;
-        position: relative;
       }
       .music-card:active {
         transform: scale(0.985);
@@ -184,7 +174,6 @@
       .music-card.playing {
         border-color: var(--pink);
       }
-
       .music-card .top-row {
         display: flex;
         align-items: center;
@@ -203,7 +192,6 @@
       .music-card h3 {
         font-size: 1.02em;
         margin-bottom: 2px;
-        padding-right: 30px;
       }
       .music-card .note {
         font-size: 0.8em;
@@ -219,8 +207,6 @@
         opacity: 0.45;
         margin-left: auto;
       }
-
-      /* ===== 空状态 ===== */
       .empty-state {
         text-align: center;
         padding: 50px 20px;
@@ -229,8 +215,6 @@
       .empty-state .emoji {
         font-size: 3em;
       }
-
-      /* ===== 底部迷你播放器 ===== */
       .mini-player {
         position: fixed;
         bottom: 0;
@@ -285,8 +269,6 @@
         border: none;
         border-radius: 8px;
       }
-
-      /* ===== 管理面板 ===== */
       .overlay {
         display: none;
         position: fixed;
@@ -302,7 +284,6 @@
       .overlay.show {
         display: flex;
       }
-
       .admin-panel {
         background: var(--card);
         width: 100%;
@@ -321,13 +302,11 @@
           transform: translateY(0);
         }
       }
-
       .admin-panel h2 {
         text-align: center;
         font-size: 1.2em;
         margin-bottom: 16px;
       }
-
       .form-group {
         margin-bottom: 14px;
       }
@@ -365,21 +344,23 @@
         color: var(--text-secondary);
         margin-top: 2px;
       }
-
       .btn-row {
         display: flex;
         gap: 10px;
         margin-top: 16px;
+        flex-wrap: wrap;
       }
       .btn {
-        flex: 1;
-        padding: 11px;
+        padding: 10px 14px;
         border: none;
         border-radius: 12px;
-        font-size: 0.95em;
+        font-size: 0.9em;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.2s;
+        flex: 1;
+        min-width: 60px;
+        text-align: center;
       }
       .btn:active {
         transform: scale(0.97);
@@ -392,8 +373,18 @@
         background: var(--bg);
         color: var(--text);
       }
-
-      /* 管理入口图标 */
+      .btn-cloud {
+        background: #e8f4fd;
+        color: #2196f3;
+      }
+      .btn-export {
+        background: #e8f5e9;
+        color: #4caf50;
+      }
+      .btn-import {
+        background: #fff3e0;
+        color: #ff9800;
+      }
       .admin-entry {
         position: fixed;
         bottom: 20px;
@@ -414,31 +405,6 @@
       .admin-entry:active {
         transform: scale(0.9);
       }
-
-      /* 列表管理中的删除按钮 */
-      .delete-btn-inline {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        border: none;
-        background: #fee;
-        color: #e55;
-        font-size: 0.75em;
-        cursor: pointer;
-        opacity: 0;
-        transition: opacity 0.2s;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .music-card:hover .delete-btn-inline,
-      .music-card:active .delete-btn-inline {
-        opacity: 0.8;
-      }
-
       .edit-mode-hint {
         text-align: center;
         font-size: 0.78em;
@@ -446,8 +412,6 @@
         padding: 8px;
         margin-bottom: 4px;
       }
-
-      /* Toast 提示 */
       .toast {
         position: fixed;
         top: 20px;
@@ -466,8 +430,29 @@
       .toast.show {
         opacity: 1;
       }
-
-      /* 响应式 */
+      .toast.warning {
+        background: #ff9800;
+      }
+      .toast.success {
+        background: #4caf50;
+      }
+      .divider {
+        border: none;
+        border-top: 1px solid #e0e0e0;
+        margin: 20px 0 16px;
+      }
+      .sync-section {
+        text-align: center;
+      }
+      .sync-section h3 {
+        font-size: 0.95em;
+        margin-bottom: 4px;
+      }
+      .sync-section p {
+        font-size: 0.75em;
+        opacity: 0.5;
+        margin-bottom: 10px;
+      }
       @media (max-width: 400px) {
         body {
           padding: 12px 10px 150px;
@@ -479,40 +464,34 @@
     </style>
   </head>
   <body>
-    <!-- Toast -->
     <div class="toast" id="toast"></div>
 
-    <!-- 头部 -->
     <div class="header">
       <h1>🎵 饱饱音乐站</h1>
+      <div class="sync-status" id="syncStatus">📂 本地存储</div>
     </div>
 
-    <!-- 正在播放 -->
     <div class="now-playing" id="nowPlaying">
       <div class="label">🔊 正在播放</div>
       <div class="title" id="nowTitle">点击歌曲开始播放</div>
     </div>
 
-    <!-- 搜索 -->
     <div class="search-bar">
       <span>🔍</span>
       <input type="text" id="searchInput" placeholder="搜歌名或标签..." />
     </div>
 
-    <!-- 标签筛选 -->
     <div class="category-tags" id="tagContainer">
       <span class="tag active" data-tag="all">全部</span>
     </div>
 
-    <!-- 歌单 -->
     <div id="musicList"></div>
     <div class="empty-state" id="emptyState" style="display: none">
       <div class="emoji">🎧</div>
       <p>还没有添加歌曲～</p>
-      <p style="font-size: 0.85em">点击右下角 + 添加第一首歌吧</p>
+      <p style="font-size: 0.85em">点右下角 ⚙️ 添加第一首歌吧</p>
     </div>
 
-    <!-- 迷你播放器 -->
     <div class="mini-player" id="miniPlayer" style="display: none">
       <div class="info" id="miniTitle">选择一首歌</div>
       <div class="controls">
@@ -523,10 +502,8 @@
       <div id="playerContainer"></div>
     </div>
 
-    <!-- 管理入口 -->
     <div class="admin-entry" onclick="openAdmin()" title="管理歌单">⚙️</div>
 
-    <!-- 管理面板浮层 -->
     <div class="overlay" id="adminOverlay" onclick="closeAdmin(event)">
       <div
         class="admin-panel"
@@ -536,23 +513,21 @@
         <h2 id="adminTitle">➕ 添加新歌</h2>
 
         <div class="form-group">
-          <label>🎵 歌曲标题 *</label>
-          <input
+          <label>🎵 歌曲标题 *</label
+          ><input
             type="text"
             id="inputTitle"
             placeholder="例如：夜、萤火虫和你"
           />
         </div>
-
         <div class="form-group">
-          <label>📼 BV号 *</label>
-          <input type="text" id="inputBvid" placeholder="例如：BV1xJ411u7sZ" />
+          <label>📼 BV号 *</label
+          ><input type="text" id="inputBvid" placeholder="例如：BV1xJ411u7sZ" />
           <div class="hint-text">从B站视频链接里复制，以BV开头</div>
         </div>
-
         <div class="form-group">
-          <label>⏱ 预估时长（秒）</label>
-          <input
+          <label>⏱ 预估时长（秒）</label
+          ><input
             type="number"
             id="inputDuration"
             placeholder="例如：240（4分钟）"
@@ -561,21 +536,18 @@
           />
           <div class="hint-text">用于自动连播，大概填就行</div>
         </div>
-
         <div class="form-group">
-          <label>🏷 标签（用逗号分隔）</label>
-          <input
+          <label>🏷 标签（用逗号分隔）</label
+          ><input
             type="text"
             id="inputTags"
             placeholder="例如：纯音, 睡前, 治愈"
           />
         </div>
-
         <div class="form-group">
-          <label>📝 备注</label>
-          <textarea id="inputNote" placeholder="想写什么就写什么～"></textarea>
+          <label>📝 备注</label
+          ><textarea id="inputNote" placeholder="想写什么就写什么～"></textarea>
         </div>
-
         <input type="hidden" id="editIndex" value="-1" />
 
         <div class="btn-row">
@@ -583,14 +555,43 @@
           <button class="btn btn-primary" onclick="saveSong()">💾 保存</button>
         </div>
 
-        <!-- 歌单管理列表 -->
-        <div
-          style="
-            margin-top: 24px;
-            border-top: 1px solid #eee;
-            padding-top: 16px;
-          "
-        >
+        <hr class="divider" />
+
+        <div class="sync-section">
+          <h3>🔄 数据同步</h3>
+          <p>电脑加完歌 → 导出文件 → 手机导入</p>
+          <div class="btn-row">
+            <button class="btn btn-export" onclick="exportData()">
+              📤 导出
+            </button>
+            <button
+              class="btn btn-import"
+              onclick="document.getElementById('importFile').click()"
+            >
+              📥 导入
+            </button>
+            <button class="btn btn-cloud" onclick="syncToCloud()">
+              ☁️ 同步到云端
+            </button>
+          </div>
+          <input
+            type="file"
+            id="importFile"
+            accept=".json"
+            style="display: none"
+            onchange="importData(event)"
+          />
+          <p
+            style="font-size: 0.7em; opacity: 0.5; margin-top: 6px"
+            id="cloudHint"
+          >
+            ☁️ 同步：把歌单推到 GitHub，手机刷新即看
+          </p>
+        </div>
+
+        <hr class="divider" />
+
+        <div style="margin-top: 8px">
           <h3 style="font-size: 0.95em; margin-bottom: 10px">
             📋 管理现有歌曲
           </h3>
@@ -606,6 +607,7 @@
     <script>
       // ========== 数据管理 ==========
       const STORAGE_KEY = "baobao_music_list";
+      const PLAYLIST_FILE = "playlist.json";
 
       // 默认示例数据
       const defaultSongs = [
@@ -627,7 +629,6 @@
         },
       ];
 
-      // 读取数据
       function loadSongs() {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
@@ -635,17 +636,14 @@
             return JSON.parse(saved);
           } catch (e) {}
         }
-        // 首次使用，存入默认数据
         localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultSongs));
         return [...defaultSongs];
       }
 
-      // 保存数据
       function saveSongs(songs) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(songs));
       }
 
-      // 生成唯一ID
       function generateId() {
         return (
           Date.now().toString(36) + Math.random().toString(36).substr(2, 5)
@@ -653,30 +651,27 @@
       }
 
       let musicList = loadSongs();
-      let currentId = null; // 当前播放歌曲的id
+      let currentId = null;
       let autoNextTimer = null;
       let isAutoPlay = false;
       let currentTag = "all";
 
-      // ========== Toast提示 ==========
-      function showToast(msg) {
+      // ========== Toast ==========
+      function showToast(msg, type = "") {
         const toast = document.getElementById("toast");
         toast.textContent = msg;
-        toast.classList.add("show");
+        toast.className = "toast " + type + " show";
         clearTimeout(toast._timeout);
-        toast._timeout = setTimeout(() => toast.classList.remove("show"), 1800);
+        toast._timeout = setTimeout(() => toast.classList.remove("show"), 2000);
       }
 
-      // ========== 标签渲染 ==========
+      // ========== 标签 ==========
       function renderTags() {
         const allTags = new Set();
         musicList.forEach((s) => s.tags.forEach((t) => allTags.add(t)));
-
         const container = document.getElementById("tagContainer");
-        // 保留"全部"标签
         container.innerHTML =
           '<span class="tag active" data-tag="all">全部</span>';
-
         allTags.forEach((tag) => {
           const span = document.createElement("span");
           span.className = "tag";
@@ -685,7 +680,6 @@
           span.onclick = () => filterByTag(tag);
           container.appendChild(span);
         });
-
         document.querySelector('[data-tag="all"]').onclick = () =>
           filterByTag("all");
       }
@@ -702,17 +696,14 @@
         renderList();
       }
 
-      // ========== 搜索 ==========
       document.getElementById("searchInput").addEventListener("input", (e) => {
         renderList(e.target.value.toLowerCase());
       });
 
-      // ========== 获取筛选后的列表 ==========
       function getFilteredList(searchTerm = "") {
         let filtered = musicList;
-        if (currentTag !== "all") {
+        if (currentTag !== "all")
           filtered = filtered.filter((s) => s.tags.includes(currentTag));
-        }
         if (searchTerm) {
           filtered = filtered.filter(
             (s) =>
@@ -724,48 +715,27 @@
         return filtered;
       }
 
-      // ========== 播放控制 ==========
+      // ========== 播放 ==========
       function playSongById(id) {
         clearTimeout(autoNextTimer);
-
         const song = musicList.find((s) => s.id === id);
         if (!song) return;
-
         currentId = id;
-
         document.getElementById("nowPlaying").classList.add("active");
         document.getElementById("nowTitle").textContent = song.title;
         document.getElementById("miniPlayer").style.display = "block";
         document.getElementById("miniTitle").textContent = song.title;
-
         document.getElementById("playerContainer").innerHTML =
-          `<iframe src="https://player.bilibili.com/player.html?bvid=${song.bvid}&autoplay=1&danmaku=0" 
-                         allowfullscreen allow="autoplay"></iframe>`;
-
-        // 高亮当前卡片
+          `<iframe src="https://player.bilibili.com/player.html?bvid=${song.bvid}&autoplay=1&danmaku=0" allowfullscreen allow="autoplay"></iframe>`;
         document
           .querySelectorAll(".music-card")
           .forEach((c) => c.classList.remove("playing"));
         const card = document.querySelector(`[data-song-id="${id}"]`);
         if (card) card.classList.add("playing");
-
-        // 自动连播
         if (isAutoPlay && song.duration) {
-          autoNextTimer = setTimeout(() => {
-            nextSong();
-          }, song.duration * 1000);
+          autoNextTimer = setTimeout(() => nextSong(), song.duration * 1000);
         }
-
         window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function playSongByFilteredIndex(index) {
-        const filtered = getFilteredList(
-          document.getElementById("searchInput").value.toLowerCase(),
-        );
-        if (index >= 0 && index < filtered.length) {
-          playSongById(filtered[index].id);
-        }
       }
 
       function nextSong() {
@@ -774,11 +744,9 @@
         );
         if (filtered.length === 0) return;
         const idx = filtered.findIndex((s) => s.id === currentId);
-        if (idx < filtered.length - 1) {
-          playSongById(filtered[idx + 1].id);
-        } else {
-          playSongById(filtered[0].id); // 循环
-        }
+        playSongById(
+          idx < filtered.length - 1 ? filtered[idx + 1].id : filtered[0].id,
+        );
       }
 
       function prevSong() {
@@ -787,11 +755,9 @@
         );
         if (filtered.length === 0) return;
         const idx = filtered.findIndex((s) => s.id === currentId);
-        if (idx > 0) {
-          playSongById(filtered[idx - 1].id);
-        } else {
-          playSongById(filtered[filtered.length - 1].id);
-        }
+        playSongById(
+          idx > 0 ? filtered[idx - 1].id : filtered[filtered.length - 1].id,
+        );
       }
 
       function toggleAutoPlay() {
@@ -800,7 +766,6 @@
         if (isAutoPlay) {
           btn.textContent = "🔁 自动连播中";
           btn.classList.add("btn-primary");
-          // 给当前歌曲设置定时器
           if (currentId) {
             const song = musicList.find((s) => s.id === currentId);
             if (song && song.duration) {
@@ -818,12 +783,11 @@
         }
       }
 
-      // ========== 渲染歌单 ==========
+      // ========== 渲染 ==========
       function renderList(searchTerm = "") {
         const container = document.getElementById("musicList");
         const emptyState = document.getElementById("emptyState");
         const filtered = getFilteredList(searchTerm);
-
         if (filtered.length === 0) {
           container.innerHTML = "";
           emptyState.style.display = "block";
@@ -832,9 +796,7 @@
           container.innerHTML = filtered
             .map(
               (song) => `
-                    <div class="music-card${song.id === currentId ? " playing" : ""}" 
-                         data-song-id="${song.id}"
-                         onclick="playSongById('${song.id}')">
+                    <div class="music-card${song.id === currentId ? " playing" : ""}" data-song-id="${song.id}" onclick="playSongById('${song.id}')">
                         <div class="top-row">
                             ${song.tags.map((t) => `<span class="tag-dot">${t}</span>`).join("")}
                             ${song.duration ? `<span class="duration-badge">⏱ ${Math.floor(song.duration / 60)}:${String(song.duration % 60).padStart(2, "0")}</span>` : ""}
@@ -847,14 +809,12 @@
             )
             .join("");
         }
-
         updateMiniPlayerVisibility();
       }
 
       function updateMiniPlayerVisibility() {
-        const mini = document.getElementById("miniPlayer");
         if (musicList.length === 0 && !currentId) {
-          mini.style.display = "none";
+          document.getElementById("miniPlayer").style.display = "none";
         }
       }
 
@@ -867,17 +827,14 @@
       // ========== 管理面板 ==========
       function openAdmin(editId = null) {
         const overlay = document.getElementById("adminOverlay");
-        const title = document.getElementById("adminTitle");
-
         document.getElementById("inputTitle").value = "";
         document.getElementById("inputBvid").value = "";
         document.getElementById("inputDuration").value = "";
         document.getElementById("inputTags").value = "";
         document.getElementById("inputNote").value = "";
         document.getElementById("editIndex").value = "-1";
-
         if (editId) {
-          title.textContent = "✏️ 编辑歌曲";
+          document.getElementById("adminTitle").textContent = "✏️ 编辑歌曲";
           const song = musicList.find((s) => s.id === editId);
           if (song) {
             document.getElementById("inputTitle").value = song.title;
@@ -889,18 +846,17 @@
             document.getElementById("editIndex").value = editId;
           }
         } else {
-          title.textContent = "➕ 添加新歌";
+          document.getElementById("adminTitle").textContent = "➕ 添加新歌";
         }
-
         overlay.classList.add("show");
         renderAdminSongList();
+        updateSyncStatus();
         setTimeout(() => document.getElementById("inputTitle").focus(), 300);
       }
 
       function closeAdmin(e) {
         if (e && e.target !== document.getElementById("adminOverlay")) return;
         document.getElementById("adminOverlay").classList.remove("show");
-        // 刷新主列表
         renderTags();
         renderList(document.getElementById("searchInput").value.toLowerCase());
       }
@@ -913,30 +869,25 @@
         const tagsStr = document.getElementById("inputTags").value.trim();
         const note = document.getElementById("inputNote").value.trim();
         const editId = document.getElementById("editIndex").value;
-
-        // 验证
         if (!title) {
-          showToast("⚠️ 请输入歌曲标题");
+          showToast("⚠️ 请输入歌曲标题", "warning");
           return;
         }
         if (!bvid) {
-          showToast("⚠️ 请输入BV号");
+          showToast("⚠️ 请输入BV号", "warning");
           return;
         }
         if (!bvid.startsWith("BV") || bvid.length < 10) {
-          showToast("⚠️ BV号格式不对哦");
+          showToast("⚠️ BV号格式不对哦", "warning");
           return;
         }
-
         const tags = tagsStr
           ? tagsStr
               .split(/[,，]/)
               .map((t) => t.trim())
               .filter(Boolean)
           : [];
-
         if (editId !== "-1") {
-          // 编辑模式
           const song = musicList.find((s) => s.id === editId);
           if (song) {
             song.title = title;
@@ -945,29 +896,23 @@
             song.tags = tags;
             song.note = note;
             saveSongs(musicList);
-            showToast("✅ 已更新！");
+            showToast("✅ 已更新！", "success");
           }
         } else {
-          // 新增模式
-          const newSong = {
+          musicList.push({
             id: generateId(),
             title,
             bvid,
             duration,
             tags,
             note,
-          };
-          musicList.push(newSong);
+          });
           saveSongs(musicList);
-          showToast("✅ 添加成功！");
+          showToast("✅ 添加成功！", "success");
         }
-
-        // 刷新
         renderTags();
         renderList(document.getElementById("searchInput").value.toLowerCase());
         renderAdminSongList();
-
-        // 清空表单
         document.getElementById("inputTitle").value = "";
         document.getElementById("inputBvid").value = "";
         document.getElementById("inputDuration").value = "";
@@ -975,11 +920,11 @@
         document.getElementById("inputNote").value = "";
         document.getElementById("editIndex").value = "-1";
         document.getElementById("adminTitle").textContent = "➕ 添加新歌";
+        updateSyncStatus();
       }
 
       function editSong(id) {
         openAdmin(id);
-        // 滚动管理面板到顶部
         document.getElementById("adminPanel").scrollTop = 0;
       }
 
@@ -997,6 +942,7 @@
         renderTags();
         renderList(document.getElementById("searchInput").value.toLowerCase());
         renderAdminSongList();
+        updateSyncStatus();
         showToast("🗑 已删除");
       }
 
@@ -1011,42 +957,105 @@
           .map(
             (song) => `
                 <div style="display:flex;align-items:center;padding:8px 4px;border-bottom:1px solid #eee;gap:8px;">
-                    <span style="flex:1;font-size:0.88em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                        🎵 ${escapeHtml(song.title)}
-                    </span>
+                    <span style="flex:1;font-size:0.88em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🎵 ${escapeHtml(song.title)}</span>
                     <span style="font-size:0.7em;opacity:0.4;">${song.bvid}</span>
-                    <button onclick="editSong('${song.id}')" 
-                        style="border:none;background:var(--bg);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:0.78em;">
-                        ✏️
-                    </button>
-                    <button onclick="deleteSong('${song.id}')"
-                        style="border:none;background:#fee;color:#e55;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:0.78em;">
-                        🗑
-                    </button>
+                    <button onclick="editSong('${song.id}')" style="border:none;background:var(--bg);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:0.78em;">✏️</button>
+                    <button onclick="deleteSong('${song.id}')" style="border:none;background:#fee;color:#e55;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:0.78em;">🗑</button>
                 </div>
             `,
           )
           .join("");
       }
 
+      // ========== 导出导入 ==========
+      function exportData() {
+        const data = JSON.stringify(musicList, null, 2);
+        const blob = new Blob([data], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = PLAYLIST_FILE;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("📤 歌单已导出！", "success");
+      }
+
+      function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (!Array.isArray(data)) throw new Error("格式错误");
+            // 验证数据结构
+            for (const song of data) {
+              if (!song.title || !song.bvid) throw new Error("数据不完整");
+            }
+            musicList = data;
+            saveSongs(musicList);
+            renderTags();
+            renderList(
+              document.getElementById("searchInput").value.toLowerCase(),
+            );
+            renderAdminSongList();
+            updateSyncStatus();
+            showToast("📥 导入成功！共 " + data.length + " 首歌", "success");
+          } catch (err) {
+            showToast("⚠️ 文件格式不对哦", "warning");
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = "";
+      }
+
+      // ========== 云端同步提示 ==========
+      function updateSyncStatus() {
+        const status = document.getElementById("syncStatus");
+        const hint = document.getElementById("cloudHint");
+        status.textContent = "📂 本地存储 · " + musicList.length + " 首歌";
+      }
+
+      function syncToCloud() {
+        // 先导出文件
+        exportData();
+
+        // 然后给出提示
+        setTimeout(() => {
+          showToast(
+            "💡 请把下载的 playlist.json 上传到 GitHub 仓库",
+            "success",
+          );
+          document.getElementById("cloudHint").innerHTML = `
+                    📋 <b>同步步骤：</b><br>
+                    1. 把下载的 playlist.json 放到项目文件夹<br>
+                    2. 终端执行：<br>
+                    <code style="background:#eee;padding:2px 6px;border-radius:4px;font-size:0.85em;">
+                    git add playlist.json && git commit -m "更新歌单" && git push
+                    </code><br>
+                    3. 手机刷新网页即可看到新歌单 ✨
+                `;
+        }, 500);
+      }
+
       // ========== 初始化 ==========
       function init() {
         renderTags();
         renderList();
-        // 如果没有歌曲，自动打开管理面板
+        updateSyncStatus();
         if (musicList.length === 0) {
           setTimeout(() => openAdmin(), 500);
         }
       }
 
-      // 点击遮罩关闭
       document
         .getElementById("adminOverlay")
         .addEventListener("click", function (e) {
           if (e.target === this) closeAdmin();
         });
 
-      // 键盘快捷键：Esc关闭管理面板
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           document.getElementById("adminOverlay").classList.remove("show");
