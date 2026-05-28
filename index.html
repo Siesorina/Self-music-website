@@ -1041,12 +1041,41 @@
       }
 
       // ========== 初始化 ==========
-      function init() {
+      async function init() {
+        // 先尝试从 GitHub 加载 playlist.json
+        const cloudLoaded = await loadFromCloud();
+
+        if (cloudLoaded) {
+          // 云端加载成功，同时更新本地存储
+          saveSongs(musicList);
+          updateSyncStatus();
+          document.getElementById("syncStatus").textContent =
+            "☁️ 云端歌单 · " + musicList.length + " 首歌";
+        } else {
+          // 云端加载失败，用本地存储
+          updateSyncStatus();
+        }
+
         renderTags();
         renderList();
-        updateSyncStatus();
         if (musicList.length === 0) {
           setTimeout(() => openAdmin(), 500);
+        }
+      }
+
+      // 从 GitHub 加载歌单
+      async function loadFromCloud() {
+        try {
+          const response = await fetch("playlist.json", { cache: "no-cache" });
+          if (!response.ok) return false;
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            musicList = data;
+            return true;
+          }
+          return false;
+        } catch (e) {
+          return false;
         }
       }
 
