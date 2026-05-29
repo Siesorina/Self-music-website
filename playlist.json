@@ -16,7 +16,7 @@
     "bvid": "BV1K7411x74k",
     "duration": 300,
     "tags": [
-      "动漫",
+      "二次元",
       "ED"
     ],
     "note": "入坑番\n花子君赛高"
@@ -37,9 +37,53 @@
     "bvid": "BV1HV411v7Np",
     "duration": 370,
     "tags": [
-      "二次元神曲",
+      "二次元",
       "YOASOBI"
     ],
     "note": "神"
+  },
+  {
+    "id": "mpqykf9epxis7",
+    "title": "摇曳露营",
+    "bvid": "BV1fY411Q7ty",
+    "duration": 6660,
+    "tags": [
+      "二次元",
+      "OP"
+    ],
+    "note": "治愈"
+  },
+  {
+    "id": "mpqymbmni44nq",
+    "title": "二十歳の恋- Lamp",
+    "bvid": "BV1xG411r7YK",
+    "duration": 190,
+    "tags": [
+      "日语",
+      "治愈"
+    ],
+    "note": "甜甜的软音~"
+  },
+  {
+    "id": "mpqyo29692kg2",
+    "title": "shino《怪物之歌》feat. 初音未来(初音ミク)",
+    "bvid": "BV1xAVezxEkw",
+    "duration": 260,
+    "tags": [
+      "Miku",
+      "二次元"
+    ],
+    "note": "对于意义的追问"
+  },
+  {
+    "id": "mpqypx0yp0g0e",
+    "title": "Avid",
+    "bvid": "BV1Pc411K7ag",
+    "duration": 250,
+    "tags": [
+      "二次元",
+      "泽野弘之"
+    ],
+    "note": "神Orz"
   }
 ]
